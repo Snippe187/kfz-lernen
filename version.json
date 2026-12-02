@@ -1,0 +1,16 @@
+{
+  "version": "2.8.0",
+  "datum": "2026-12-02",
+  "neu": [
+    "Motivation: Punkte, Level, Tages-Serie und Tagesziel, Abzeichen, Modul-Sterne, Freischaltbares (Farben, Designs, Name) und Praxisfälle",
+    "Fortschritt je Modul, Gesamtübersicht und Lehrjahre, Weitermachen, Suche, Sichern und Laden (Datei oder Code), Fehlerliste und Prüfungsmodus",
+    "Lehrer-Code: Lehrer wählen Module aus und erzeugen einen Code oder Link, Schüler sehen dann nur diese Module",
+    "Startseite: Module nach Lehrjahr filtern (Vorschlag zur Einteilung)",
+    "Neues Modul Turbo: Aufbau, Ladedruckregelung, Ladeluftkühlung, Fehlersuche, Rechnen, Quiz",
+    "Neues Modul ADAS: Sensoren, Abstandstempomat, Notbremsassistent, Spurhalten, Kalibrierung, Rechnen, Quiz",
+    "Neues Modul Licht: Leuchtmittel, Scheinwerfer einstellen, Lichtstromkreis prüfen, Blinker, Rechnen, Quiz",
+    "Neues Modul Hochvolt: Systemzustände, Freischalten üben, Isolation, Batterie, Sicherheit, Rechnen, Quiz",
+    "Neue Module Getriebe, Abgas und Partikelfilter, Starter und Generator, Zündung, Fahrwerk und Klimaanlage",
+    "Passungen: neue, gut lesbare Grafik"
+  ]
+}

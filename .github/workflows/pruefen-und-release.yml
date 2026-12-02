@@ -1,0 +1,25 @@
+name: Prüfen und Release
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/check-version.js
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: pruefen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cp index.html KFZ-Lernen.html
+          node tools/release-notes.js > release-notes.md
+          gh release create "$GITHUB_REF_NAME" KFZ-Lernen.html --title "KFZ Lernen ${GITHUB_REF_NAME#v}" --notes-file release-notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}
