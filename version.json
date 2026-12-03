@@ -1,7 +1,12 @@
 {
-  "version": "2.8.0",
-  "datum": "2026-12-02",
+  "version": "3.0.0",
+  "datum": "2026-12-03",
   "neu": [
+    "24 neue Module: Motormanagement, Schmierung, Kupplung, Karosserie, Reifen, Klimaregelung, Batterie, Sensoren, Hybrid, Elektroantrieb, Wasserstoff, Gas, Praxisabläufe, Sicherheit, Werkstoffe, Verbindungstechnik, Zeichnen, Fertigung, HU/AU, Recht, Kundengespräch, Kostenvoranschlag, Umwelt, Messgeräte",
+    "Lernhilfen: Karteikarten (auch eigene), Glossar mit anklickbaren Fachbegriffen, Formelsammlung, Fehlersuche-Training, Lernplan mit Prüfungsterminen",
+    "Heller Modus (umschaltbar oben)",
+    "Prüfungsmodus mit Teil 1 und Teil 2",
+    "Lehrer-Code für über 40 Module",
     "Motivation: Punkte, Level, Tages-Serie und Tagesziel, Abzeichen, Modul-Sterne, Freischaltbares (Farben, Designs, Name) und Praxisfälle",
     "Fortschritt je Modul, Gesamtübersicht und Lehrjahre, Weitermachen, Suche, Sichern und Laden (Datei oder Code), Fehlerliste und Prüfungsmodus",
     "Lehrer-Code: Lehrer wählen Module aus und erzeugen einen Code oder Link, Schüler sehen dann nur diese Module",
@@ -11,6 +16,9 @@
     "Neues Modul Licht: Leuchtmittel, Scheinwerfer einstellen, Lichtstromkreis prüfen, Blinker, Rechnen, Quiz",
     "Neues Modul Hochvolt: Systemzustände, Freischalten üben, Isolation, Batterie, Sicherheit, Rechnen, Quiz",
     "Neue Module Getriebe, Abgas und Partikelfilter, Starter und Generator, Zündung, Fahrwerk und Klimaanlage",
-    "Passungen: neue, gut lesbare Grafik"
+    "Passungen: neue, gut lesbare Grafik",
+    "Neue Startseite mit Seitenmenü und Gruppen",
+    "Messuhr, Einsatz-Tab und Selbst-messen-Simulator",
+    "Lehrer-Bereich: Stunden, Zufallstest, Klassenquiz, Arbeitsblatt als PDF, Klassen-Code mit QR-Code"
   ]
 }

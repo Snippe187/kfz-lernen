@@ -32,6 +32,12 @@ Interaktives Lernmodul für die Kfz-Mechatroniker-Ausbildung.
 
 - **Turbo:** Aufbau des Abgasturboladers, Ladedruckregelung mit Fehlern, Ladeluftkühlung, Fehlersuche, Rechenaufgaben, Quiz
 
+### Neu in 3.0.0
+24 weitere Module: Motormanagement/Diagnose, Schmierung/Öl, Kupplung, Karosserie, Reifen/Räder, Klimaregelung, Batterie/Bordnetz, Sensoren/Aktoren, Hybrid, Elektroantrieb, Wasserstoff, Gas, Praxisabläufe (Injektortausch, Zündaussetzer, Bremsflüssigkeit, Kühlsystem entlüften), Arbeitsschutz, Werkstoffkunde, Verbindungstechnik, Technisches Zeichnen, Fertigungstechnik, HU/AU, Gewährleistung/Recht, Kundengespräch, Kostenvoranschlag, Umwelt/Entsorgung, Messgeräte.
+
+## Lernhilfen
+Eigene Seite „Lernhilfen“ auf der Startseite: Karteikarten (auch eigene), Glossar mit Suche (Fachbegriffe in den Texten sind anklickbar), Formelsammlung, Fehlersuche-Training mit Zufallsfehlern und Lernplan mit Prüfungsterminen. Oben gibt es einen Schalter für den hellen Modus. Der Prüfungsmodus kennt auch Teil 1 und Teil 2.
+
 ## Motivation
 Punkte, Level, Tages-Serie, Tagesziel, Abzeichen, Modul-Sterne, freischaltbare Farben und Designs, Praxisfälle.
 

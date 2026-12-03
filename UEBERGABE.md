@@ -1,4 +1,4 @@
-# KFZ Lernen – Übergabe (Stand 2.8.0, 02.12.2026)
+# KFZ Lernen – Übergabe (Stand 3.0.0, 03.12.2026)
 
 Eine einzelne Datei `index.html` mit Vanilla-JS, Hash-Routing und localStorage. Keine Abhängigkeiten.
 
@@ -38,6 +38,14 @@ Punkte (richtig +10, falsch −5, nie unter 0), Level 1–20 (`gNeed`, `GTITLE`)
 ## Veröffentlichen (GitHub)
 Repo: https://github.com/Snippe187/kfz-lernen (öffentlich), Seite: https://snippe187.github.io/kfz-lernen/ (GitHub Pages, Branch main). Ablauf steht im README unter „Updates veröffentlichen“. Vor jedem Hochladen `node tools/check-version.js` ausführen und Neo vorher fragen. Git-Autor ist die GitHub-No-Reply-Adresse, keine echte E-Mail verwenden. Offline-Cache: `sw.js` (Netz zuerst), Icons `icon-192.png` und `icon-512.png`.
 
+## Neu in 3.0.0 (für neue Module)
+- Baukasten `TMod({...})` im Generik-Block erzeugt ein Modul aus Themen, Simulationen (`sims`), Fehlern (`faults`), Werkstatt (`werk`), Rechnen (`calc`) und Quiz. Neue Module werden vor dem Marker `/*@@NEUE-MODULE@@*/` eingefügt und müssen in `ICO`, `TOPICS`, `LJ`, `MODP` und hinten in `LCIDS` eingetragen werden.
+- Neue Präfixe: di, ol, ba, kp, re, kr, se, hy, ea, wa, gs, ka, pa, sa, wk, vb, ft, tz, hu, gw, kg, kv, um, ms, lh (Lernhilfen).
+- Lehrer-Code (`lcEnc`/`lcDec`) nutzt BigInt, damit mehr als 50 Module passen.
+- Neue Speicher-Schlüssel: `ke-hell` (heller Modus), `ke-eigen` (eigene Karteikarten), `lp-termine` (Prüfungstermine). `BKRE` (Sichern) kennt alle Präfixe.
+- Lernhilfen-Block (`LHM`): Karteikarten, Glossar `GL` (Begriffe ergänzen), Formeln `FO`, Tester `TSC`, Lernplan. Heller Modus über `html.lt`.
+- Technische Werte und Inhalte zu HU/AU, Recht und Hochvolt sind vereinfacht und nicht geprüft.
+
 ## Technik
 - Neue Module stehen in dem Block `{ ... }` der Generischen Module (vor `wInit();` bis zur schließenden Klammer), sonst sind `INTRO`, `SEG` usw. nicht sichtbar. Kachel zusätzlich in `TOPICS` und `ICO` eintragen.
 - Neue Module werden über `GMod({id,p,title,lead,views,on,stop})` registriert. `views` = `[[key,label,html]]`, der Key beginnt mit dem Präfix `p`, z. B. `el-`.
@@ -65,3 +73,25 @@ Repo: https://github.com/Snippe187/kfz-lernen (öffentlich), Seite: https://snip
 - Kein „PeakTV“-Schriftzug
 - Ausführliche Erklärungen auf Deutsch
 - Herstellerwerte nur als „Beispiel“ kennzeichnen
+
+## Sicherungen und Kompatibilität (ab 3.0.0)
+- Sicherungsdatei: `{app:'kfz-lernen', v:<Version>, d:{Schlüssel:Wert}}`. Der Leser `bkRead` versteht Datei-JSON, rohe Schlüssel-Maps und Codes `KFZ-SAVE-…` (auch ältere Versionen ohne `v`).
+- Einspielen (`bkApply`) überschreibt nur die Schlüssel der Sicherung, alles andere bleibt. Fehlende neue Schlüssel schaden nicht.
+- Regel: Speicher-Schlüssel nie umbenennen oder löschen. Neue Präfixe nur in `BKRE` ergänzen, alte nie entfernen. Ändert sich ein Format, ein Migrationsschritt in `bkApply` anhand von `d`/`v`.
+- `store` hat einen Arbeitsspeicher-Ersatz (`MEM`), falls der Browser localStorage sperrt. Dann zeigt die Startseite einen Kasten zum Speichern und Einspielen.
+
+## Neue Startseite (ab 3.0.0)
+- Startseite: Gruß, Fortschrittskopf (`progDraw`), Empfehlung „Für dein N. Lehrjahr“ (`cr-mylj`, Abfrage beim ersten Start), Gruppen (`GRP`, Modul-IDs je Gruppe), Bereich „Vom Lehrer“ bei aktivem Code (`lcSel`, öffnet Auswahl nur oben, nichts wird ausgeblendet), Lupe unten rechts für die Suche.
+- Neue Module in die passende Gruppe in `GRP` eintragen und bei neuen Modulen in `NEUIDS` (Markierung „Neu“, gemerkt in `cr-seen`).
+- Seitenmenü `SIDE` und neue Seiten über `NP(...)`: Meine Erfolge (er), Lehrer-Code (lc), Sichern und Laden (si), Einstellungen (ei), Lehrer-Bereich (lb).
+- Lehrer-Bereich listet Animationen und Simulationen automatisch aus den Tabs der Modulseiten (ohne Quiz, Rechnen usw., siehe `lbLeave`). Vorführ-Modus (`cr-vorf`, Klasse `vorf`) zählt keine Punkte und schreibt keine Fortschrittswerte. Große Darstellung = Klasse `tafel`.
+
+## Lehrer-Bereich (erweitert, 3.0.0)
+- Versteckt, bis man in Einstellungen 7 Mal auf die Version tippt (`cr-lehrer`). Erneut 7 Mal tippen oder „Wieder verstecken“ blendet ihn aus.
+- Reiter: Vorführen (Große Darstellung, Vollbild, Vorführ-Modus), Stunden (Ablaufpläne), Test (Zufallstest), Klassenquiz, Lösungen, Arbeitsblatt (Druck/PDF), Klassen (Code je Klasse).
+- Daten lokal in `cr-lb` (`plans`, `cls`, `test`). Ein Plan besteht aus Schritten `sim`, `quiz`, `note`, `pause`; Abspielen über `lbPlay` (Leiste unten, Pfeiltasten/Leertaste).
+- Klassen-Code `KFZL-` + base64url-JSON (`n`, `m`, `p`, `t`). Alte `KFZ-…`-Codes bleiben gültig. Link-Parameter `?c=`. Schüler-Daten in `cr-lcx`, Anzeige im Block „Vom Lehrer“ auf der Startseite (Stunden starten, Test starten). Eingelesene Codes werden bereinigt (`lbCleanPlan`, `lcxParse`).
+- Zufallstest nutzt den Prüfungsmodus mit `exCfg` (Module, Lehrjahr, Anzahl, Zeitlimit, Bestehensgrenze).
+- Arbeitsblatt: echte PDF-Datei (eigener PDF-Writer `lbPdf`, Text, Helvetica) und Einzelauswahl der Fragen (`lbBl.sel`, modulübergreifend).
+- Klassen-Code: QR-Code (eingebettete MIT-Bibliothek qrcode-generator, `lbQR`), Link nutzt die öffentliche Adresse (`lbBase`), Klasse nur mit Modulen bekommt den kurzen Code `KFZ-…`.
+- QR scannen in der App (Lehrer-Code-Seite, `scanStart`, eingebettete Apache-2.0-Bibliothek jsQR). Teacher-QR "nur Code" (`lbkqc`) oder mit Link (`lbkqr`). Kamera braucht https oder localhost, Kamera am Handy nicht getestet.
