@@ -1,24 +1,12 @@
 {
-  "version": "3.0.0",
+  "version": "3.0.1",
   "datum": "2026-12-03",
   "neu": [
-    "24 neue Module: Motormanagement, Schmierung, Kupplung, Karosserie, Reifen, Klimaregelung, Batterie, Sensoren, Hybrid, Elektroantrieb, Wasserstoff, Gas, Praxisabläufe, Sicherheit, Werkstoffe, Verbindungstechnik, Zeichnen, Fertigung, HU/AU, Recht, Kundengespräch, Kostenvoranschlag, Umwelt, Messgeräte",
-    "Lernhilfen: Karteikarten (auch eigene), Glossar mit anklickbaren Fachbegriffen, Formelsammlung, Fehlersuche-Training, Lernplan mit Prüfungsterminen",
-    "Heller Modus (umschaltbar oben)",
-    "Prüfungsmodus mit Teil 1 und Teil 2",
-    "Lehrer-Code für über 40 Module",
-    "Motivation: Punkte, Level, Tages-Serie und Tagesziel, Abzeichen, Modul-Sterne, Freischaltbares (Farben, Designs, Name) und Praxisfälle",
-    "Fortschritt je Modul, Gesamtübersicht und Lehrjahre, Weitermachen, Suche, Sichern und Laden (Datei oder Code), Fehlerliste und Prüfungsmodus",
-    "Lehrer-Code: Lehrer wählen Module aus und erzeugen einen Code oder Link, Schüler sehen dann nur diese Module",
-    "Startseite: Module nach Lehrjahr filtern (Vorschlag zur Einteilung)",
-    "Neues Modul Turbo: Aufbau, Ladedruckregelung, Ladeluftkühlung, Fehlersuche, Rechnen, Quiz",
-    "Neues Modul ADAS: Sensoren, Abstandstempomat, Notbremsassistent, Spurhalten, Kalibrierung, Rechnen, Quiz",
-    "Neues Modul Licht: Leuchtmittel, Scheinwerfer einstellen, Lichtstromkreis prüfen, Blinker, Rechnen, Quiz",
-    "Neues Modul Hochvolt: Systemzustände, Freischalten üben, Isolation, Batterie, Sicherheit, Rechnen, Quiz",
-    "Neue Module Getriebe, Abgas und Partikelfilter, Starter und Generator, Zündung, Fahrwerk und Klimaanlage",
-    "Passungen: neue, gut lesbare Grafik",
-    "Neue Startseite mit Seitenmenü und Gruppen",
-    "Messuhr, Einsatz-Tab und Selbst-messen-Simulator",
-    "Lehrer-Bereich: Stunden, Zufallstest, Klassenquiz, Arbeitsblatt als PDF, Klassen-Code mit QR-Code"
-  ]
+    "Update-Funktion: neue Datei mit eingebautem Fortschritt, Update-Hinweis auf der Startseite, Prüfung der geladenen Datei",
+    "Lehrer-Code merkt sich neuere Versionen und löst sich nach dem Update selbst ein",
+    "Zufallstest, Klassen und QR-Code im Lehrer-Bereich verbessert",
+    "Layout am Handy: obere Leiste, Kacheln, Texte in Kästchen"
+  ],
+  "size": 1315734,
+  "sha256": "2bd99f0d86d5d92ed5f65a5eed75e9624c8bb2f76eda39105d2572dcf77b5d86"
 }

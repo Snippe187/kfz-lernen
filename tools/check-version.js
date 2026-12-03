@@ -6,6 +6,7 @@ const fehler = [];
 const m = h.match(/APP_VERSION='([^']+)'/);
 if (!m) fehler.push('APP_VERSION fehlt in index.html');
 else if (m[1] !== v.version) fehler.push('index.html hat ' + m[1] + ', version.json hat ' + v.version);
+if (v.sha256) { const n = h.split(String.fromCharCode(13, 10)).join(String.fromCharCode(10)); if (require('crypto').createHash('sha256').update(n, 'utf8').digest('hex') !== v.sha256) fehler.push('version.json: Prüfsumme passt nicht zu index.html, bitte node tools/stamp.js ausführen'); }
 if (!Array.isArray(v.neu) || !v.neu.length) fehler.push('version.json: "neu" ist leer');
 try { [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].forEach(x => new Function(x[1])); }
 catch (e) { fehler.push('Syntaxfehler im Skript: ' + e.message); }

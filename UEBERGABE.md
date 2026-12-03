@@ -95,3 +95,12 @@ Repo: https://github.com/Snippe187/kfz-lernen (öffentlich), Seite: https://snip
 - Arbeitsblatt: echte PDF-Datei (eigener PDF-Writer `lbPdf`, Text, Helvetica) und Einzelauswahl der Fragen (`lbBl.sel`, modulübergreifend).
 - Klassen-Code: QR-Code (eingebettete MIT-Bibliothek qrcode-generator, `lbQR`), Link nutzt die öffentliche Adresse (`lbBase`), Klasse nur mit Modulen bekommt den kurzen Code `KFZ-…`.
 - QR scannen in der App (Lehrer-Code-Seite, `scanStart`, eingebettete Apache-2.0-Bibliothek jsQR). Teacher-QR "nur Code" (`lbkqc`) oder mit Link (`lbkqr`). Kamera braucht https oder localhost, Kamera am Handy nicht getestet.
+
+## Update-Funktion (3.0.1)
+- Online-Seite: „Update durchführen“ leert Service Worker und Cache und lädt neu, der Fortschritt bleibt (gleiche Adresse).
+- Lokale Datei: lädt `index.html` von `UPD_URL`, prüft Version, Größe und SHA-256 (aus `version.json`), baut den Fortschritt als `window.__KFZ_EMB` direkt hinter `<head>` ein und speichert `KFZ-Lernen-<Version>.html` plus Sicherung. Zwei Versuche, bei Fehler bleibt alles unverändert.
+- Beim ersten Öffnen der neuen Datei übernimmt `mergeV` den Fortschritt: höhere Zahlen gewinnen, Listen werden vereint, Texte aus der neuen Datei bleiben, leere werden gefüllt. Marker `kfz-embed`, Info `kfz-embed-info` (Einstellungen zeigt „alte Datei löschen“).
+- Hinweis auf der Startseite (`#updhome`) und in den Einstellungen. Ohne Internet fragt die App, ob das Internet vergessen wurde.
+- Klassen-Code enthält `av` (App-Version). Ist sie neuer als die App: Dialog mit Knopf zu den Update-Einstellungen, Code gemerkt in `cr-lcpend`, nach dem Update automatisch eingelöst. Alte `KFZ-`-Codes haben keine Version und gelten immer.
+- **Vor jedem Hochladen** `node tools/stamp.js` ausführen (nach der letzten Änderung an `index.html`), dann `node tools/check-version.js`.
+- Testhilfe: nur auf localhost gilt `kfz-updtest` (Adresse) statt der Online-Seite.
